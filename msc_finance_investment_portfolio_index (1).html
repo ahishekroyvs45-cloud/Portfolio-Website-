@@ -1,0 +1,418 @@
+<!--
+MSc Finance & Investment - Premium Portfolio
+Enhanced single-file HTML template with subtle animations and premium styling.
+Notes:
+ - Open in a browser to preview. Replace placeholders with your content.
+ - This file is intended to be hosted as a static page (GitHub Pages, Netlify). For Google Sites, host and embed as an iframe.
+ - Accessibility: respects prefers-reduced-motion.
+ - Animations: scroll reveal, skill-bar animation, hover micro-interactions, parallax profile card, modal transitions.
+Author: Generated for user pursuing MSc Finance & Investment
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio — MSc Finance & Investment</title>
+  <meta name="description" content="Portfolio of a MSc Finance & Investment student featuring education, certificates, projects, skills and contact." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#0b74de;
+      --muted:#7b8490;
+      --card:#ffffff;
+      --bg:#0f1724; /* deep background for premium look */
+      --glass: rgba(255,255,255,0.06);
+      --gold: #d4af37;
+      --maxwidth:1100px;
+      --glass-2: rgba(255,255,255,0.03);
+      color-scheme: dark;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color:#e6eefc;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:radial-gradient(1200px 600px at 10% 10%, rgba(11,116,222,0.12), transparent), linear-gradient(180deg,#071028 0%, #071727 100%);background-color:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+    a{color:var(--accent);text-decoration:none}
+
+    /* subtle animated background blobs */
+    .bg-blob{position:fixed;inset:0;pointer-events:none;z-index:0;mix-blend-mode:screen}
+    .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:0.18;transform-origin:center}
+    .b1{width:420px;height:420px;background:linear-gradient(135deg,#0b74de,#6dd3ff);left:-80px;top:-40px;animation:float1 14s ease-in-out infinite}
+    .b2{width:360px;height:360px;background:linear-gradient(135deg,#7f5af0,#ff7ab6);right:-60px;bottom:-60px;animation:float2 18s ease-in-out infinite}
+    @keyframes float1{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(6deg)}100%{transform:translateY(0) rotate(0)}}
+    @keyframes float2{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(16px) rotate(-5deg)}100%{transform:translateY(0) rotate(0)}}
+
+    header{position:sticky;top:14px;z-index:60;padding:10px 0}
+    .container{max-width:var(--maxwidth);margin:0 auto;padding:24px;position:relative;z-index:10}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#6dd3ff);display:flex;align-items:center;justify-content:center;color:#071727;font-weight:800;box-shadow:0 6px 20px rgba(11,116,222,0.18)}
+    nav ul{display:flex;gap:16px;list-style:none;padding:0;margin:0}
+    nav li{font-weight:600;color:var(--muted);position:relative}
+    nav a{color:rgba(230,238,252,0.92);padding:8px 6px}
+    nav a::after{content:'';height:2px;background:var(--accent);position:absolute;left:0;right:0;bottom:2px;transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.2,.9,.2,1)}
+    nav a:hover::after{transform:scaleX(1)}
+
+    .cta{background:linear-gradient(90deg,var(--accent),#6dd3ff);color:#071727;padding:10px 16px;border-radius:999px;font-weight:700;box-shadow:0 6px 24px rgba(11,116,222,0.18);transition:transform .18s}
+    .cta:hover{transform:translateY(-3px)}
+
+    main{padding:36px 0}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:22px;box-shadow:0 8px 30px rgba(2,6,23,0.6);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.03)}
+    h1{margin:0;font-size:32px;font-family:'Playfair Display', serif;color:#fff}
+    .lead{color:var(--muted);margin-top:8px}
+    .profile-pic{width:100%;height:420px;border-radius:12px;object-fit:cover;display:block}
+
+    /* grids */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .section{margin-top:28px}
+    .section h2{margin:0 0 12px 0;color:#fff}
+
+    /* education */
+    .edu-item{padding:14px;border-left:4px solid rgba(255,255,255,0.04);background:transparent;border-radius:8px}
+
+    /* certificates */
+    .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .cert{aspect-ratio:16/10;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;transition:transform .28s,box-shadow .28s}
+    .cert:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 18px 40px rgba(11,116,222,0.14)}
+    .cert img{width:100%;height:100%;object-fit:cover}
+
+    /* projects */
+    .project{padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.03);transition:transform .28s,box-shadow .28s}
+    .project:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .tag{font-size:12px;padding:6px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.02)}
+
+    /* skills */
+    .skill{margin-bottom:12px}
+    .bar{height:12px;background:rgba(255,255,255,0.04);border-radius:999px;overflow:hidden}
+    .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ffd86b);width:0;transition:width 1200ms cubic-bezier(.2,.9,.2,1)}
+
+    /* contact */
+    form{display:grid;gap:10px}
+    input,textarea{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    button{background:linear-gradient(90deg,var(--accent),#6dd3ff);color:#071727;padding:12px;border-radius:10px;border:none;font-weight:700}
+
+    footer{padding:20px 0;color:var(--muted);font-size:14px}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+      .cert-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:600px){
+      nav ul{display:none}
+      .grid-3{grid-template-columns:1fr}
+      .cert-grid{grid-template-columns:1fr}
+    }
+
+    /* modal */
+    .modal{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:flex;align-items:center;justify-content:center;z-index:100;opacity:0;pointer-events:none;transition:all .18s}
+    .modal.open{opacity:1;pointer-events:auto}
+    .modal .inner{max-width:900px;width:94%;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;box-shadow:0 30px 80px rgba(2,6,23,0.6)}
+    .modal img{width:100%;height:560px;object-fit:contain;border-radius:8px}
+
+    /* reveal animations */
+    .reveal{opacity:0;transform:translateY(18px) scale(.995);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.9,.2,1)}
+    .reveal.in{opacity:1;transform:none}
+
+    /* subtle hero text shimmer */
+    .shimmer{background:linear-gradient(90deg, rgba(255,255,255,0.08), rgba(255,255,255,0.22), rgba(255,255,255,0.08));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 3s linear infinite}
+    @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+    /* parallax card tilt */
+    .tilt{transition:transform .18s cubic-bezier(.2,.9,.2,1)}
+
+    /* respect reduced motion */
+    @media (prefers-reduced-motion:reduce){
+      .b1,.b2{animation:none}
+      .reveal{transition:none}
+      .bar>i{transition:none}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="bg-blob" aria-hidden>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">AR</div>
+        <div>
+          <div style="font-weight:800">Your Name</div>
+          <div style="font-size:12px;color:var(--muted)">MSc Finance & Investment — Aspiring Financial Analyst</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#certificates">Certificates</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="cta" href="#contact">Hire / Connect</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="card reveal">
+        <h1>Hi — I'm <span class="shimmer">Your Name</span></h1>
+        <p class="lead">MSc Finance & Investment student at [Your University]. I focus on investment analysis, financial modelling, and empirical research. Open to internships and collaborative projects.</p>
+        <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+          <a class="cta" href="#projects">View Projects</a>
+          <a href="#education" style="padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);font-weight:600">Education</a>
+          <a href="/your-resume.pdf" download style="padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);font-weight:600">Download CV</a>
+        </div>
+
+        <div class="section" style="margin-top:20px">
+          <h2>Quick facts</h2>
+          <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+            <div class="card" style="padding:14px;min-width:140px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));">Brunel University London<br><span style="font-size:13px;color:var(--muted)">MSc Finance & Investment</span></div>
+            <div class="card" style="padding:14px;min-width:140px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));">GPA: —<br><span style="font-size:13px;color:var(--muted)">BBA — 8.5 (Kerala University)</span></div>
+            <div class="card" style="padding:14px;min-width:140px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));">Tools: Excel, SPSS, Python (Pandas), PowerBI<br><span style="font-size:13px;color:var(--muted)">Certs: Stock Market Basics</span></div>
+          </div>
+        </div>
+
+      </div>
+
+      <aside>
+        <div class="card tilt" id="profileCard" style="text-align:center;cursor:grab">
+          <img class="profile-pic" src="https://images.unsplash.com/photo-1531123414780-fc0f41e1d0b9?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd" alt="Profile image - replace me">
+          <h3 style="margin-top:12px">Your Name</h3>
+          <p style="margin:6px 0;color:var(--muted)">MSc Finance & Investment • Aspiring Financial Analyst</p>
+          <p style="font-size:14px;margin:8px 0">Location: [City, Country] • Email: <a href="mailto:youremail@example.com">youremail@example.com</a></p>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:10px">
+            <a href="#certificates" style="padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.02);font-weight:600">Certificates</a>
+            <a href="#projects" style="padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.02);font-weight:600">Projects</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about" class="section reveal">
+      <div class="card">
+        <h2>About me</h2>
+        <p style="color:var(--muted)">I am currently pursuing MSc in Finance & Investment at [Your University]. My academic background includes a BBA with strong academic performance (ranked 2nd). I enjoy applying quantitative tools and statistical software to solve business and investment problems. Looking for internships in financial analysis, credit research, or corporate finance.</p>
+      </div>
+    </section>
+
+    <section id="education" class="section reveal">
+      <h2>Education</h2>
+      <div class="grid-3">
+        <div class="edu-item card">
+          <strong>MSc Finance & Investment</strong>
+          <div style="font-size:13px;color:var(--muted)">Brunel University London — [Start Year] - Present</div>
+          <p style="margin-top:8px;color:var(--muted)">Relevant modules: Corporate Finance, Investment Analysis, Derivatives, Econometrics, Financial Modelling.</p>
+        </div>
+        <div class="edu-item card">
+          <strong>BBA — Bachelor of Business Administration</strong>
+          <div style="font-size:13px;color:var(--muted)">Kerala University — [Year]</div>
+          <p style="margin-top:8px;color:var(--muted)">GPA: 8.5 — Ranked 2nd in university. Key courses: Accounting, Financial Management, Statistics.</p>
+        </div>
+        <div class="edu-item card">
+          <strong>Diploma: Indian & Foreign Accounting</strong>
+          <div style="font-size:13px;color:var(--muted)">IAB International — [Year]</div>
+          <p style="margin-top:8px;color:var(--muted)">Training in Tally Prime, QuickBooks, Peachtree and Excel.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="certificates" class="section reveal">
+      <h2>Certificates</h2>
+      <p class="lead" style="color:var(--muted)">Upload scans or images of your certificates. Click to view a larger version.</p>
+      <div class="cert-grid" style="margin-top:12px">
+        <div class="cert" onclick="openModal('https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=efgh')">
+          <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=efgh" alt="certificate 1">
+        </div>
+        <div class="cert" onclick="openModal('https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=ijkl')">
+          <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=ijkl" alt="certificate 2">
+        </div>
+        <div class="cert" onclick="openModal('https://images.unsplash.com/photo-1557800636-894a64c1696f?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=mnop')">
+          <img src="https://images.unsplash.com/photo-1557800636-894a64c1696f?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=mnop" alt="certificate 3">
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section reveal">
+      <h2>Projects & Coursework</h2>
+      <p class="lead" style="color:var(--muted)">Highlight coursework, case studies, or personal projects. Include links to code, reports, or presentations.</p>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px">
+        <div class="project card">
+          <strong>Consumer Preferences: Nexa Cars — SPSS Analysis</strong>
+          <div style="font-size:13px;color:var(--muted)">Used SPSS to identify means, relationships (correlation & chi-square), and segment customers by preferences.</div>
+          <div class="tags">
+            <span class="tag">SPSS</span>
+            <span class="tag">Survey Design</span>
+            <span class="tag">Consumer Behavior</span>
+          </div>
+        </div>
+        <div class="project card">
+          <strong>Investment Research Report — Equity Valuation</strong>
+          <div style="font-size:13px;color:var(--muted)">DCF and comparables to estimate fair value of a listed company. Built financial model in Excel.</div>
+          <div class="tags">
+            <span class="tag">Excel</span>
+            <span class="tag">Valuation</span>
+            <span class="tag">Financial Modelling</span>
+          </div>
+        </div>
+
+        <div class="project card">
+          <strong>Financial Statement Analysis — Ratio & Income Statement Review</strong>
+          <div style="font-size:13px;color:var(--muted)">Worked on company analysis projects involving ratio analysis, trend analysis and recommendations.</div>
+          <div class="tags"><span class="tag">Accounting</span><span class="tag">Ratios</span></div>
+        </div>
+
+        <div class="project card">
+          <strong>Interactive Dashboard — Student Portfolio</strong>
+          <div style="font-size:13px;color:var(--muted)">Prototype dashboard using Power BI (or Excel) to visualize KPIs and project outcomes.</div>
+          <div class="tags"><span class="tag">PowerBI</span><span class="tag">Dashboard</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section reveal">
+      <h2>Skills</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Technical</h3>
+          <div class="skill"><div style="display:flex;justify-content:space-between"><span>Advanced Excel</span><span style="color:var(--muted)">90%</span></div><div class="bar" style="margin-top:8px"><i data-width="90%"></i></div></div>
+          <div class="skill"><div style="display:flex;justify-content:space-between"><span>SPSS</span><span style="color:var(--muted)">75%</span></div><div class="bar" style="margin-top:8px"><i data-width="75%"></i></div></div>
+          <div class="skill"><div style="display:flex;justify-content:space-between"><span>Python (Pandas)</span><span style="color:var(--muted)">55%</span></div><div class="bar" style="margin-top:8px"><i data-width="55%"></i></div></div>
+        </div>
+
+        <div class="card">
+          <h3>Soft & Domain</h3>
+          <div class="skill"><div style="display:flex;justify-content:space-between"><span>Financial Modelling</span><span style="color:var(--muted)">80%</span></div><div class="bar" style="margin-top:8px"><i data-width="80%"></i></div></div>
+          <div class="skill"><div style="display:flex;justify-content:space-between"><span>Report Writing</span><span style="color:var(--muted)">85%</span></div><div class="bar" style="margin-top:8px"><i data-width="85%"></i></div></div>
+          <div class="skill"><div style="display:flex;justify-content:space-between"><span>Presentation</span><span style="color:var(--muted)">78%</span></div><div class="bar" style="margin-top:8px"><i data-width="78%"></i></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section reveal">
+      <h2>Contact</h2>
+      <div class="grid-2">
+        <div class="card">
+          <form onsubmit="event.preventDefault(); alert('Thanks! Please replace this with a real form handler (Netlify, Formspree, or your server).')">
+            <input type="text" placeholder="Your name" required>
+            <input type="email" placeholder="Your email" required>
+            <input type="text" placeholder="Subject">
+            <textarea rows="5" placeholder="Message"></textarea>
+            <button type="submit">Send message</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Hire / Connect</h3>
+          <p style="color:var(--muted)">Email: <a href="mailto:youremail@example.com">youremail@example.com</a></p>
+          <p style="color:var(--muted)">LinkedIn: <a href="#">linkedin.com/in/yourprofile</a></p>
+          <p style="color:var(--muted)">Phone (optional): +91-XXXXXXXXXX</p>
+          <p style="margin-top:12px;color:var(--muted)">Tip: Add link to your GitHub, Google Drive folder with certificates, or an online CV (PDF) for recruiters.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center">
+      <div>© <strong>Your Name</strong> — MSc Finance & Investment</div>
+      <div style="color:var(--muted)">Built with ❤️ — Customize and replace content</div>
+    </div>
+  </footer>
+
+  <!-- modal for certificates -->
+  <div id="modal" class="modal" onclick="closeModal(event)">
+    <div class="inner" onclick="event.stopPropagation()">
+      <img id="modal-img" src="" alt="certificate preview">
+      <div style="text-align:right;margin-top:8px"><button onclick="closeModal()">Close</button></div>
+    </div>
+  </div>
+
+  <script>
+    // smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e)=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      })
+    })
+
+    // modal
+    function openModal(src){
+      const m = document.getElementById('modal');
+      const img = document.getElementById('modal-img');
+      img.src = src;
+      m.classList.add('open');
+    }
+    function closeModal(ev){
+      const m = document.getElementById('modal');
+      m.classList.remove('open');
+    }
+
+    // reveal on scroll
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          // animate skill bars when skill container revealed
+          if(e.target.querySelectorAll){
+            const bars = e.target.querySelectorAll('.bar>i');
+            bars.forEach(b=>{
+              const w = b.getAttribute('data-width') || '60%';
+              requestAnimationFrame(()=> b.style.width = w);
+            })
+          }
+        }
+      })
+    },{threshold:0.14});
+
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    // animate any .reveal elements that are already in viewport (on load)
+    window.addEventListener('load', ()=>{
+      document.querySelectorAll('.reveal').forEach(el=>{
+        const rect = el.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 60){
+          el.classList.add('in');
+        }
+      })
+    })
+
+    // parallax tilt for profile card
+    (function(){
+      const card = document.getElementById('profileCard');
+      if(!card) return;
+      card.addEventListener('mousemove', (e)=>{
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        const tiltX = (y * 8).toFixed(2);
+        const tiltY = (x * -12).toFixed(2);
+        card.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateZ(6px)`;
+      })
+      card.addEventListener('mouseleave', ()=> card.style.transform = 'none');
+    })();
+
+    // minimal accessibility: respect reduced motion
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      document.querySelectorAll('.bar>i').forEach(i=> i.style.transition='none');
+    }
+
+  </script>
+</body>
+</html>
